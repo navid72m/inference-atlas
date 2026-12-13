@@ -29,6 +29,7 @@ import { labs, chapters, refs } from "./content";
 import { Mini, Silicon } from "./art";
 import { Sources } from "./ui";
 const Learn = lazy(() => import("./Learn"));
+const Textbook = lazy(() => import("./textbook/Textbook"));
 const Journey = lazy(() => import("./Journey")),
   Lab = lazy(() => import("./Lab")),
   Reading = lazy(() => import("./Reading"));
@@ -74,6 +75,7 @@ const links = [
   ["Engine Internals", "engine"],
   ["Case Studies", "cases"],
   ["Glossary", "glossary"],
+  ["Textbook", "textbook"],
 ];
 const all = [
   ...links.slice(2),
@@ -117,6 +119,9 @@ function Home() {
             </a>
             <a className="secondary" href="#lab/0">
               Explore the Architecture
+            </a>
+            <a href="#textbook">
+              Open the Inference Engineering Textbook ↗
             </a>
             <a href="#labs">
               <FlaskConical />
@@ -534,6 +539,12 @@ function App() {
             </main>
           ) : page === "glossary" ? (
             <Glossary />
+          ) : page === "textbook" ? (
+            <Textbook
+              slug={n}
+              marked={marks.includes(hash)}
+              bookmark={() => save(hash)}
+            />
           ) : ["engine", "cases"].includes(page) ? (
             <Reading engine={page === "engine"} />
           ) : (

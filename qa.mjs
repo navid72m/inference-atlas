@@ -86,7 +86,7 @@ for (const engine of [chromium, firefox, webkit]) {
     await page.locator(".strip").waitFor();
     await page.setViewportSize({ width: 390, height: 844 });
     await page.getByRole("button", { name: "Menu", exact: true }).click();
-    assert.equal(await page.locator("dialog[open] .results a").count(), 6);
+    assert.equal(await page.locator("dialog[open] .results a").count(), 7);
     await page.locator('dialog[open] a[href="#labs"]').click();
     await page.locator(".directory").waitFor();
     await page.addScriptTag({ content: axe.source });

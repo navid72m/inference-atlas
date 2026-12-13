@@ -1,0 +1,40 @@
+{
+  "last_verified": "2026-12-13",
+  "scope": "Phase IV source discovery and Volume I, Module 1 content review",
+  "status_definitions": {
+    "consulted": "The linked source or primary research record was opened and used for this milestone.",
+    "discovered": "A source was located or its repository snapshot was identified. Detailed implementation claims remain unaudited.",
+    "queued": "Planned for a later chapter. No claim should be presented as researched yet."
+  },
+  "sources": [
+    {"id":"attention","status":"consulted","chapters":[1,7],"url":"https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html","verified":"Title, author list, venue, abstract."},
+    {"id":"bpe","status":"consulted","chapters":[2],"url":"https://aclanthology.org/P16-1162/","verified":"Authors, ACL 2016 citation, pages, open-vocabulary motivation."},
+    {"id":"sentencepiece","status":"consulted","chapters":[2],"url":"https://aclanthology.org/D18-2012/","verified":"Authors, EMNLP 2018 demo proceedings, raw-sentence approach, scope."},
+    {"id":"cs336","status":"consulted","chapters":[1,2,3,4],"url":"https://cs336.stanford.edu/","verified":"Course scope and language-model construction focus. Course coverage informs sequencing, not claims of source-code implementation."},
+    {"id":"tokenizerDocs","status":"consulted","chapters":[2],"url":"https://huggingface.co/docs/transformers/main_classes/tokenizer","verified":"Tokenizer interface, special-token and chat-template documentation."},
+    {"id":"chatTemplates","status":"consulted","chapters":[2],"url":"https://huggingface.co/docs/transformers/en/chat_templating_writing","verified":"Templates serialize role messages and control tokens."},
+    {"id":"numpy","status":"discovered","chapters":[3,4],"url":"https://numpy.org/doc/stable/reference/routines.linalg.html","verified":"Official operation reference located. No NumPy code excerpt is quoted."},
+    {"id":"pytorchLinear","status":"discovered","chapters":[4],"url":"https://pytorch.org/docs/stable/generated/torch.nn.Linear.html","verified":"Official API reference located. The chapter derives its own matrix convention."},
+    {"id":"llmSource","status":"discovered","chapters":[48,49,51,52,54,55,56,57],"snapshot":"196ccf48fc73ff16df8fed486071afba1ff71031","url":"https://github.com/ggml-org/llama.cpp/tree/196ccf48fc73ff16df8fed486071afba1ff71031","verified":"Repository snapshot identified. Files and execution paths not yet audited at this SHA."},
+    {"id":"vllmSource","status":"discovered","chapters":[59,60,61,62,63,64,65],"snapshot":"fcdb8ddb8c0ef6007ed7740611302387bde3d7c6","url":"https://github.com/vllm-project/vllm/tree/fcdb8ddb8c0ef6007ed7740611302387bde3d7c6","verified":"V1 repository snapshot identified. Scheduler and call graph not yet audited at this SHA."},
+    {"id":"mlxSource","status":"discovered","chapters":[67,68],"snapshot":"ba37bdb78c9990b248a22a3b9994eb30722ace08","url":"https://github.com/ml-explore/mlx-lm/tree/ba37bdb78c9990b248a22a3b9994eb30722ace08","verified":"Repository snapshot identified. Source walkthrough not yet audited at this SHA."},
+    {"id":"transformersSource","status":"discovered","chapters":[2,5,13,15],"snapshot":"3924b12e5eb50c905ddbca311c829b31e8b2707b","url":"https://github.com/huggingface/transformers/tree/3924b12e5eb50c905ddbca311c829b31e8b2707b","verified":"Repository snapshot identified. Model implementation not yet audited at this SHA."},
+    {"id":"rope","status":"queued","chapters":[10]},
+    {"id":"rmsnorm","status":"queued","chapters":[12]},
+    {"id":"gqa","status":"queued","chapters":[9]},
+    {"id":"flashattention","status":"queued","chapters":[32]},
+    {"id":"pagedattention","status":"queued","chapters":[44]},
+    {"id":"roofline","status":"queued","chapters":[39]},
+    {"id":"cuda","status":"queued","chapters":[24,30]},
+    {"id":"metal","status":"queued","chapters":[25,30,54]},
+    {"id":"mlx","status":"queued","chapters":[25,67]},
+    {"id":"ggufSpec","status":"queued","chapters":[36,49,50,53]}
+  ],
+  "chapter_review": {
+    "01-language-model":{"research":"reviewed","math":"hand-checked sequence factorization, mean negative log likelihood, exponential perplexity","implementation":"no engine-specific behavior claimed"},
+    "02-tokenization":{"research":"reviewed","math":"hand-checked merge, Viterbi segmentation illustration, Unicode byte examples","implementation":"Atlas teaching tokenizer is explicitly distinguished from production tokenizers"},
+    "03-mathematical-foundations":{"research":"reviewed","math":"hand-checked shapes, matrix product and operation count","implementation":"JavaScript values displayed to rounding precision only"},
+    "04-neural-networks":{"research":"reviewed","math":"hand-checked affine map, parameter counts and two-layer example","implementation":"forward path is a deterministic educational calculation"}
+  },
+  "not_yet_researched": "All other chapters, including all repository internals, hardware-specific implementations, quantization layouts, named checkpoint configurations, and current runtime APIs. Snapshot discovery does not count as source inspection."
+}

@@ -71,9 +71,40 @@ assert.ok(
       ? ".assembly"
       : route === "lab/0"
         ? ".modelSvg"
-        : "#stage5 .matrix",
+        : route === "textbook" || route.startsWith("textbook/")
+          ? ".chapterArticle, .bookMast"
+          : "#stage5 .matrix",
   ),
 );
+if (route === "textbook/01-language-model") {
+  d.querySelector(".chapterLevels button:nth-of-type(2)").click();
+  await new Promise((r) => setTimeout(r, 30));
+  assert.ok(d.querySelector("#technical"), "technical explanation level opens detail");
+  d.querySelector(".bookExercise > button:not(.secondary)").click();
+  await new Promise((r) => setTimeout(r, 30));
+  assert.ok(d.querySelector('.bookExercise [role="status"]'), "exercise gives feedback");
+  d.querySelector('button[aria-label="Bookmark chapter"]')?.click();
+  d.querySelector("#summary button").click();
+  assert.equal(w.localStorage.getItem("inference-atlas:textbook:done/01-language-model"), "1");
+}
+if (route === "textbook") {
+  const input = d.querySelector('input[aria-label="Search textbook chapter titles and topics"]');
+  const setValue = Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype, "value").set;
+  setValue.call(input, "geometric uncertainty");
+  input.dispatchEvent(new w.Event("input", { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 200));
+  assert.ok([...d.querySelectorAll(".chapterCard h4")].some((node) => node.textContent.includes("What is a language model?")), "text search finds chapter prose");
+  setValue.call(input, "");
+  input.dispatchEvent(new w.Event("input", { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 30));
+  d.querySelector('a[href="#textbook/glossary"]')?.click();
+  await new Promise((r) => setTimeout(r, 80));
+  assert.ok(d.querySelector(".termGrid"), "technical glossary route opens");
+  const termSearch = d.querySelector('input[aria-label="Search technical glossary"]');
+  setValue.call(termSearch, "page faults");
+  termSearch.dispatchEvent(new w.Event("input", { bubbles: true }));
+  assert.ok(d.querySelector(".termGrid h2"), "glossary search filters terms");
+}
 console.log(
   route,
   "verified in jsdom, native ESM + shimmed CSS loads",

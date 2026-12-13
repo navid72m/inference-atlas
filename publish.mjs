@@ -2,8 +2,32 @@ import { course } from "./src/lessons.ts";
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { pages, base, metadata } from "./src/pages.ts";
 import { chapters } from "./src/content.ts";
+import { chapterCatalog } from "./src/textbook/catalog.ts";
+import { glossary } from "./src/textbook/glossary.ts";
 import assert from "node:assert/strict";
 const shell = readFileSync("dist/index.html", "utf8");
+writeFileSync("dist/research-manifest.json", readFileSync("research/manifest.json"));
+const textbookContents = new Map();
+for (const [id, load] of Object.entries({
+  "01-language-model": () => import("./src/textbook/chapters/01-language-model.ts"),
+  "02-tokenization": () => import("./src/textbook/chapters/02-tokenization.ts"),
+  "03-mathematical-foundations": () => import("./src/textbook/chapters/03-mathematical-foundations.ts"),
+  "04-neural-networks": () => import("./src/textbook/chapters/04-neural-networks.ts"),
+})) textbookContents.set(id, (await load()).chapter.body);
+pages.textbook = {
+  title: "Interactive Inference Engineering Textbook",
+  description: "A researched curriculum from transformer foundations to inference engineering and engine internals.",
+};
+pages["textbook/glossary"] = {
+  title: "Technical glossary · Inference Atlas",
+  description: "Search definitions for tokens, tensors, attention, KV cache, quantization, kernels, memory, and inference performance.",
+};
+for (const chapter of chapterCatalog) {
+  pages["textbook/" + chapter.id] = {
+    title: chapter.title,
+    description: chapter.objectives.join(" "),
+  };
+}
 const esc = (s) =>
   s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
 const ids = Object.keys(pages);
@@ -26,7 +50,17 @@ for (const id of ids) {
     ? ["", "", lesson[0], ...lesson[1]]
     : id.startsWith("journey/")
       ? chapters[Number(id.split("/")[1]) - 1]
-      : null;
+      : id.startsWith("textbook/")
+        ? (() => {
+            if (id === "textbook/glossary")
+              return ["", "", "Search the language of transformer inference. Each entry connects a term to its place in the curriculum.", ...glossary.slice(0, 12).map((entry) => entry.term + ". " + entry.definition)];
+            const chapter = chapterCatalog.find((item) => item.id === id.slice("textbook/".length));
+            const body = textbookContents.get(chapter?.id);
+            return chapter
+              ? ["", "", chapter.objectives.join(" "), ...(body ? [body.motivation.text[0], body.intuition.text[0], body.technical.text[0], body.worked.text[0]] : ["This chapter is planned in the published curriculum. Its learning objectives and prerequisites are visible while research and writing remain in progress."])]
+              : null;
+          })()
+        : null;
   const social = { title, description, image: base + "social.png", url };
   const tags = Object.entries(social)
     .map(

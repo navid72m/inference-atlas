@@ -2,6 +2,12 @@ import { JSDOM } from "jsdom";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import { base, metadata, pages } from "./src/pages.ts";
+import { chapterCatalog } from "./src/textbook/catalog.ts";
+for (const chapter of chapterCatalog)
+  pages["textbook/" + chapter.id] = {
+    title: chapter.title,
+    description: chapter.objectives.join(" "),
+  };
 const read = (path) => readFileSync(path, "utf8");
 const sitemap = read("dist/sitemap.xml");
 const resources = new Set();

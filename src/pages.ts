@@ -27,6 +27,16 @@ export const pages: Record<string, { title: string; description: string }> = {
     description:
       "Look up inference terminology and explore original research, technical documentation and implementation references.",
   },
+  textbook: {
+    title: "Interactive Inference Engineering Textbook",
+    description:
+      "A researched curriculum from transformer foundations to inference engineering and engine internals.",
+  },
+  "textbook/glossary": {
+    title: "Technical glossary · Inference Atlas",
+    description:
+      "Search definitions for tokens, tensors, attention, KV cache, quantization, kernels, memory, and inference performance.",
+  },
 };
 import { lessons } from "./course-index.ts";
 lessons.forEach(
@@ -57,10 +67,30 @@ export function metadata(id: string) {
   return {
     title: page.title + (key === "home" ? "" : " · Inference Atlas"),
     description: page.description,
-    url: base + (key === "home" ? "" : key + "/"),
+    url: base +
+      (key === "home"
+        ? ""
+        : key === "textbook"
+          ? "textbook/"
+          : key.startsWith("textbook/")
+            ? key + "/"
+            : key + "/"),
   };
 }
 export function syncPage(id: string) {
+  if (id.startsWith("textbook/") && !Object.hasOwn(pages, id)) {
+    const slug = id.slice("textbook/".length);
+    void import("./textbook/catalog").then(({ chapterCatalog }) => {
+      const chapter = chapterCatalog.find((item) => item.id === slug);
+      if (!chapter || location.hash.slice(1) !== id) return;
+      pages[id] = {
+        title: chapter.title,
+        description: chapter.objectives.join(" "),
+      };
+      syncPage(id);
+    });
+    return;
+  }
   const { title, description, url } = metadata(id);
   document.title = title;
   document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);

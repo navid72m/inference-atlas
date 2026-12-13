@@ -20,6 +20,10 @@ Choose **Start Learning** on the local homepage. Begin by finishing “The cat s
 
 [Course and prerequisite map](PHASE-III.md) · [22-second print walkthrough](review/course.mp4) · [Local guided course](http://127.0.0.1:5173/#learn/1)
 
+## Phase IV · Interactive inference engineering textbook
+
+The local review build now includes the curriculum map, seven learning paths, searchable technical glossary, bibliography, source research manifest, and four reviewed foundation chapters. Open [the textbook index](http://127.0.0.1:5173/#textbook) after starting Vite, or read the [Phase IV coverage and validation report](PHASE-IV.md). Chapters 1–4 are complete for this milestone; all later chapters are explicitly labeled partial or planned. The Phase IV work has not been published.
+
 ## What you can explore
 
 Follow “The sky is” from UTF-8 bytes to a sampled continuation in [Journey of a Token](https://navid72m.github.io/inference-atlas/journey/1/). Inspect a toy decoder without a GPU, then ask how memory and compute change at production dimensions.
