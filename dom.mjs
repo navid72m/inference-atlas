@@ -298,10 +298,29 @@ assert.equal(w.location.hash, "#learn/1");
 assert.equal(d.querySelectorAll(".learnMap .built").length, 0);
 assert.ok(!w.localStorage["inference-atlas:saved"].includes("learn/"));
 await go("home");
-await go("textbook");
+await go("home");
+await click(q('header nav a[href="#textbook"]'));
+assert.equal(w.location.hash, "#textbook");
+for (let i = 0; i < 20 && !q(".bookMast"); i++) await wait(50);
 assert.ok(q(".bookMast"));
+assert.equal(q('header nav a[aria-current="location"]').textContent, "Textbook");
+assert.deepEqual(
+  [...d.querySelectorAll(".volumeTabs a")].map((a) => a.getAttribute("href")),
+  [
+    "#textbook/01-language-model",
+    "#textbook/19-inference-engine",
+    "#textbook/48-llama-architecture",
+  ],
+);
 await scan();
-await go("textbook/01-language-model");
+await click(q('.volumeTabs a[href="#textbook/19-inference-engine"]'));
+assert.equal(w.location.hash, "#textbook/19-inference-engine");
+for (let i = 0; i < 20 && !q(".plannedChapter"); i++) await wait(50);
+assert.ok(q(".plannedChapter"));
+await click(q('header nav a[href="#textbook"]'));
+for (let i = 0; i < 20 && !q(".bookMast"); i++) await wait(50);
+await click(q('.chapterCard[href="#textbook/01-language-model"]'));
+assert.equal(w.location.hash, "#textbook/01-language-model");
 assert.ok(q(".chapterArticle"));
 assert.equal(d.title, "What is a language model? · Inference Atlas");
 await click(q('.chapterLevels button:nth-of-type(2)'));
