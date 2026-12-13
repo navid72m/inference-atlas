@@ -365,7 +365,7 @@ function App() {
   }
   return (
     <>
-      <header>
+      <header className="siteHeader">
         <div className="nav">
           <a className="brand" href="#home">
             <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">

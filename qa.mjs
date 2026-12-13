@@ -89,6 +89,25 @@ for (const engine of [chromium, firefox, webkit]) {
     assert.equal(await page.locator("dialog[open] .results a").count(), 7);
     await page.locator('dialog[open] a[href="#labs"]').click();
     await page.locator(".directory").waitFor();
+    for (const width of [390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      if (width <= 1100)
+        await page.getByRole("button", { name: "Menu", exact: true }).click();
+      const menu = width <= 1100 ? "dialog[open]" : ".siteHeader nav";
+      await page.locator(menu + ' a[href="#textbook"]').click();
+      await page.locator(".bookMast").waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      assert.equal(await page.locator("dialog[open]").count(), 0);
+      const layout = await page.locator(".bookMast").evaluate((mast) => ({
+        position: getComputedStyle(mast).position,
+        bottom: Math.max(...Array.from(mast.children, el => el.getBoundingClientRect().bottom)),
+        actions: document.querySelector(".bookActions").getBoundingClientRect().top,
+      }));
+      assert.equal(layout.position, "static");
+      assert.ok(layout.bottom <= layout.actions, "Textbook introduction overlaps controls at " + width);
+      await page.locator(".siteHeader .brand").click();
+      await page.locator(".hero").waitFor();
+    }
     await page.addScriptTag({ content: axe.source });
     for (const width of [1440, 390, 768, 1024, 1280, 1920]) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 960 });

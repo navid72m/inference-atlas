@@ -94,7 +94,7 @@ html {
   scroll-padding-top: var(--header-height);
   scrollbar-gutter: stable;
 }
-header {
+.siteHeader {
   position: sticky;
   top: 0;
   z-index: 10;
@@ -110,7 +110,7 @@ footer {
 }
 .nav,
 .utilities,
-nav,
+.siteHeader nav,
 .brand,
 .actions,
 .sectionhead,
@@ -136,7 +136,7 @@ footer {
 .brand svg {
   color: var(--mint);
 }
-nav {
+.siteHeader nav {
   gap: clamp(20px, 2.5vw, 46px);
 }
 .labNav {
@@ -152,12 +152,12 @@ nav {
   width: 15px;
   height: 15px;
 }
-nav a[aria-current],
+.siteHeader nav a[aria-current],
 .results a[aria-current] {
   color: var(--mint);
 }
-nav a,
-nav button,
+.siteHeader nav a,
+.siteHeader nav button,
 .utilities {
   font-size: 14px;
   font-weight: 480;
@@ -727,7 +727,7 @@ dialog::backdrop {
   max-height: 55vh;
 }
 @media (max-width: 1100px) {
-  nav,
+  .siteHeader nav,
   .utilities kbd {
     display: none;
   }
@@ -1097,7 +1097,7 @@ textarea {
   animation-play-state: paused;
 }
 @media (min-width: 1101px) and (max-width: 1230px) {
-  nav {
+  .siteHeader nav {
     gap: 18px;
   }
   .utilities {
@@ -1167,7 +1167,7 @@ textarea {
   border-left: 2px solid;
 }
 @media (min-width: 1101px) and (max-width: 1300px) {
-  nav {
+  .siteHeader nav {
     gap: 14px;
   }
   .utilities kbd {
