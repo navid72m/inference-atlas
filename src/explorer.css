@@ -1,0 +1,775 @@
+.archPage {
+  padding-top: 32px;
+}
+.archPage h1 {
+  font-size: clamp(32px, 3.35vw, 62px);
+  margin: 12px 0 18px;
+}
+.archPage .sectionhead {
+  margin: 0;
+}
+.explorer {
+  --wire: #334451;
+  --surface: #0e161e;
+  font-size: 15px;
+}
+.exploreBar,
+.controlDeck,
+.tokens,
+.breadcrumbs,
+.camtools,
+.viewHeader,
+.miniMap,
+.sampleRow,
+.terms,
+.eventRibbon,
+.bits,
+.slotRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.exploreBar > .tabs,
+.exploreBar > .mono,
+.controlDeck > .tokens,
+.viewHeader > .mono,
+.sampleRow > :first-child {
+  margin-right: auto;
+}
+.exploreBar > .tabs {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.exploreBar {
+  margin: 12px 0 22px;
+}
+.exploreBar > button,
+.camtools button,
+.viewHeader button {
+  color: #c7d3dc;
+  font-size: 13px;
+}
+.explorer button[aria-pressed="true"],
+.explorer button:hover {
+  color: var(--mint);
+}
+.explorer .tabs button[aria-pressed="true"] {
+  background: #13352f;
+}
+.bench,
+.configSheet,
+.experimentPad {
+  border: 1px solid var(--wire);
+  background: var(--surface);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.controlDeck {
+  margin: 14px 0;
+}
+.tokens button,
+.miniMap button {
+  background: #121e28;
+  border: 1px solid var(--wire);
+  border-radius: 6px;
+  white-space: pre;
+  min-width: 38px;
+}
+.tokens button small {
+  margin: 0;
+  color: inherit;
+  font-size: 10px;
+}
+.tokens button[aria-pressed="true"],
+.miniMap button[aria-pressed="true"] {
+  border-color: var(--mint);
+  background: #173331;
+}
+.tokens .mono {
+  margin-right: 8px;
+}
+.breadcrumbs,
+.viewHeader,
+.camtools,
+.miniMap {
+  border-bottom: 1px solid var(--line);
+  padding: 9px 18px;
+}
+.breadcrumbs {
+  gap: 4px;
+}
+.breadcrumbs button {
+  font-size: 14px;
+  color: #adbcc9;
+  padding: 7px 9px;
+}
+.breadcrumbs button[aria-pressed="true"] {
+  font-weight: 580;
+}
+.breadcrumbs button svg {
+  width: 15px;
+  height: 15px;
+}
+.workArea {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(305px, 1fr);
+}
+.focal {
+  background: #0a1016;
+  min-width: 0;
+  border-right: 1px solid var(--line);
+}
+.viewHeader {
+  min-height: 48px;
+  border: 0;
+  padding-bottom: 0;
+}
+.viewHeader .mono {
+  letter-spacing: 1px;
+  font-size: 11px;
+}
+.planeView {
+  animation: approach 0.35s ease-out;
+}
+@keyframes approach {
+  from {
+    transform: translateY(6px) scale(0.975);
+    opacity: 0.42;
+  }
+}
+.modelSvg,
+.blockMap {
+  width: 100%;
+  height: auto;
+  max-height: 57vh;
+  min-height: 295px;
+}
+.plateLabel {
+  cursor: pointer;
+}
+.plateLabel:hover rect,
+.plateLabel:focus-visible rect {
+  stroke: white;
+  stroke-width: 2.5;
+}
+.viewPort {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.viewPort:active {
+  cursor: grabbing;
+}
+.traceLine {
+  animation: wireflow 1.8s linear infinite;
+}
+@keyframes wireflow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+.camtools {
+  border-top: 1px solid var(--line);
+  border-bottom: none;
+  gap: 3px;
+}
+.camtools small {
+  margin: 0 0 0 auto;
+}
+.camtools button {
+  padding: 8px;
+}
+.camtools button:hover,
+.camtools button[aria-pressed="true"],
+.viewHeader button[aria-pressed="true"] {
+  background: #152e30;
+  border-radius: 6px;
+}
+.inspector,
+.inside,
+.endpoints,
+.configSheet,
+.experimentPad {
+  padding: clamp(16px, 1.9vw, 32px);
+  min-width: 0;
+}
+.inspector .mono {
+  color: var(--mint);
+}
+.inspector h2 {
+  margin: 13px 0 10px;
+  font-size: 29px;
+}
+.inspector p,
+.explorer p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 12px 0 17px;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-block: 1px solid var(--line);
+  padding: 15px 0;
+  gap: 13px;
+  margin: 17px 0;
+}
+.facts small {
+  margin: 0 0 2px;
+}
+.facts strong {
+  font-size: 17px;
+  font-weight: 480;
+}
+.spark {
+  height: 68px;
+  display: flex;
+  background: linear-gradient(transparent 49%, #34424b 50%, transparent 51%);
+  gap: 3px;
+  margin: 0 0 14px;
+}
+.spark button {
+  position: relative;
+  flex: 1;
+  padding: 0;
+  min-width: 3px;
+  border: 1px solid transparent;
+}
+.spark button[aria-pressed="true"] {
+  border-color: #748795;
+}
+.spark span {
+  position: absolute;
+  width: 80%;
+  left: 10%;
+}
+.explorer .advance {
+  width: 100%;
+  min-height: 40px;
+  font-size: 14px;
+}
+.explorer .advance:hover {
+  color: #041b18;
+}
+.miniMap {
+  padding: 12px 22px;
+  border-top: 1px solid var(--wire);
+  font: 11px var(--mono);
+  color: var(--muted);
+  gap: 4px;
+}
+.miniMap button {
+  flex: 1;
+  min-width: 22px;
+  padding: 5px;
+}
+.timelineDesk {
+  padding: 14px 22px 8px;
+}
+.timelineDesk .player {
+  margin: 4px 0 0;
+  border: 0;
+  padding-top: 0;
+}
+.timelineDesk select,
+.controlDeck select {
+  max-width: 100%;
+  font-size: 13px;
+}
+.eventRibbon {
+  margin: 10px 0;
+  gap: 2px;
+  flex-wrap: nowrap;
+  overflow: auto;
+  padding: 4px 0;
+}
+.eventRibbon button {
+  height: 18px;
+  min-width: 4px;
+  flex: 1;
+  background: #466575;
+  padding: 0;
+  border-radius: 2px;
+}
+.eventRibbon .gemm {
+  background: #7766a1;
+}
+.eventRibbon .rope,
+.eventRibbon .sample,
+.eventRibbon .filter {
+  background: #c89659;
+}
+.eventRibbon .add {
+  background: #3f9c90;
+}
+.eventRibbon button[aria-pressed="true"] {
+  background: #eaffff;
+  box-shadow: 0 0 0 2px var(--mint);
+  z-index: 1;
+}
+.heat {
+  margin: 14px 0;
+  font: 13px var(--mono);
+  color: #bdd1de;
+  min-width: 0;
+}
+.heatWrap {
+  overflow: auto;
+  margin-top: 9px;
+  max-height: 310px;
+}
+.heatWrap button {
+  padding: 4px 1px;
+  min-height: 36px;
+  color: #f5fcff;
+  border: 1px solid transparent;
+  font-size: 11px;
+}
+.heatWrap button[aria-pressed="true"] {
+  border-color: #f9fffe;
+}
+.terms {
+  flex-wrap: nowrap;
+  overflow: auto;
+  gap: 5px;
+  margin: 18px 0;
+}
+.terms button,
+.slotRow span {
+  flex-direction: column;
+  font: 12px var(--mono);
+  color: #cbdde4;
+  background: #14232f;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  min-width: 58px;
+  gap: 5px;
+}
+.terms button[aria-pressed="true"] {
+  border-color: var(--mint);
+}
+.terms button strong {
+  color: var(--amber);
+}
+.bits {
+  gap: 2px;
+  margin-top: 16px;
+}
+.bits button {
+  font: 13px var(--mono);
+  padding: 8px 3px;
+  background: #182530;
+  flex: 1;
+  min-width: 15px;
+}
+.bits button[aria-pressed="true"] {
+  outline: 1px solid white;
+}
+.slotRow span {
+  padding: 8px;
+  text-align: center;
+  min-width: 30px;
+}
+.slotRow .filled {
+  color: var(--amber);
+  border-color: #967344;
+}
+.cacheRead {
+  padding: 10px 0;
+}
+.cacheRead > div {
+  margin: 12px 0;
+}
+.slotRow {
+  margin: 8px 0;
+}
+.endpoints > button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 22px;
+  background: #12232e;
+  margin-bottom: 10px;
+}
+.theatre {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: auto;
+  background: var(--bg);
+  padding: 16px 5vw;
+}
+body:has(.theatre),
+body:has(.liveTrace[open]) {
+  overflow: hidden;
+}
+.liveTrace {
+  width: min(96vw, 1440px);
+  max-width: none;
+  max-height: 94vh;
+  background: var(--bg);
+}
+.liveTrace > div {
+  padding: 18px;
+}
+.liveTrace .exploreBar {
+  padding-right: 45px;
+}
+.closeTrace {
+  position: absolute;
+  right: 18px;
+  top: 30px;
+}
+.strip .traceOpen {
+  font-size: 13px;
+  color: var(--mint);
+  white-space: nowrap;
+}
+.explorer .inside svg {
+  max-height: 50vh;
+  width: 100%;
+}
+.explorer .blockMap {
+  max-height: 680px;
+}
+@media (max-width: 970px) {
+  .workArea {
+    grid-template-columns: 100%;
+  }
+  .focal {
+    border: 0;
+  }
+  .facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .spark {
+    height: 45px;
+  }
+  .modelSvg {
+    min-height: 0;
+  }
+  .inspector {
+    border-top: 1px solid var(--wire);
+  }
+  .camtools small {
+    display: none;
+  }
+  .viewHeader {
+    padding-inline: 10px;
+  }
+  .breadcrumbs {
+    gap: 0;
+    padding: 5px;
+  }
+  .breadcrumbs button {
+    padding: 8px 5px;
+    font-size: 13px;
+    gap: 2px;
+  }
+  .strip .current {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .exploreBar,
+  .controlDeck {
+    gap: 6px;
+  }
+  .exploreBar > .tabs {
+    width: 100%;
+  }
+  .explorer .tabs button {
+    padding: 9px;
+    font-size: 12px;
+  }
+  .camtools {
+    padding: 7px;
+    gap: 0;
+  }
+  .camtools button {
+    padding: 7px;
+  }
+  .camtools .lucide {
+    width: 16px;
+  }
+  .viewHeader .mono {
+    font-size: 10px;
+  }
+  .facts {
+    gap: 10px;
+  }
+  .facts strong {
+    font-size: 14px;
+  }
+  .facts small {
+    font-size: 10px;
+  }
+  .timelineDesk {
+    padding: 14px;
+  }
+  .modelSvg {
+    min-width: 500px;
+  }
+  .blockMap {
+    min-width: 475px;
+  }
+  .viewPort,
+  .planeView {
+    overflow-x: auto;
+  }
+  .viewPort {
+    touch-action: pan-x pan-y;
+  }
+  .miniMap {
+    padding: 10px;
+  }
+  .strip .traceOpen {
+    padding: 4px;
+  }
+  .strip select {
+    max-width: 48%;
+  }
+  .strip {
+    gap: 4px;
+  }
+  .theatre {
+    padding: 10px;
+  }
+  .liveTrace > div {
+    padding: 8px;
+  }
+  .explorer .terms button {
+    min-width: 66px;
+  }
+  .explorer .pair {
+    display: block;
+  }
+  .slotRow {
+    gap: 4px;
+  }
+}
+.layerCount {
+  height: 28px;
+  display: flex;
+  gap: 2px;
+}
+.layerCount span {
+  flex: 1;
+  background: #25514d;
+  border-top: 2px solid var(--mint);
+}
+.channels svg,
+.routing svg {
+  width: 100%;
+  display: block;
+  max-height: 370px;
+}
+.channels,
+.routing {
+  background: #091219;
+  margin-top: 18px;
+  padding: 15px;
+  border-radius: 8px;
+}
+.configSheet dd {
+  font-size: 18px;
+}
+.configSheet code {
+  display: block;
+  margin-bottom: 20px;
+}
+.explorer .configSheet .controls,
+.configSheet .controls {
+  gap: 2px 15px;
+}
+.routing {
+  overflow: auto;
+}
+.routing svg {
+  min-width: 520px;
+}
+.experimentPad {
+  margin: 25px 0;
+}
+.pagePool {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.pagePool > div {
+  background: #111f28;
+  padding: 12px;
+  border: 1px solid #2b4150;
+  border-radius: 8px;
+}
+.slotRow button,
+.pagePool button {
+  font: 13px var(--mono);
+  background: #1e3040;
+  border-radius: 4px;
+  margin: 3px;
+}
+.slotRow button[aria-pressed="true"],
+.pagePool button[aria-pressed="true"] {
+  outline: 1px solid var(--mint);
+  color: var(--mint);
+}
+.laneMap {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.laneMap > div {
+  flex: 1;
+  min-width: 165px;
+}
+.laneMap > div > div {
+  display: grid;
+  gap: 4px;
+}
+.laneMap span {
+  padding: 12px 3px;
+  text-align: center;
+  font: 13px var(--mono);
+  background: #172633;
+  border-radius: 5px;
+}
+.laneMap .reuse {
+  background: #473b62;
+}
+.laneMap .now {
+  background: var(--mint);
+  color: #051615;
+}
+@media (max-width: 920px) {
+  .pagePool {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 550px) {
+  .pagePool {
+    grid-template-columns: 1fr;
+  }
+  .explorer .terms button {
+    min-width: 63px;
+  }
+  .heatWrap button {
+    font-size: 12px;
+  }
+}
+.cacheSlices {
+  overflow: auto;
+}
+.cacheSlices svg {
+  max-width: none;
+}
+.cacheSlices g {
+  animation: approach 0.35s ease-out;
+}
+.explorer:fullscreen {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+}
+.explorer .controls input {
+  min-width: 0;
+}
+.explorer .terms {
+  scrollbar-width: thin;
+}
+.netStages {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.netStages button {
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--line);
+  flex: 1;
+  min-width: 110px;
+  background: #101920;
+  padding: 18px 6px;
+  border-radius: 8px;
+  font: 13px var(--mono);
+}
+.netStages button[aria-pressed="true"] {
+  border-color: var(--mint);
+}
+.netStages button > div {
+  width: 92%;
+  max-width: 220px;
+}
+.netStages button > div > div {
+  display: flex;
+  gap: 2px;
+  margin: 5px 0;
+}
+.netStages span {
+  flex: 1;
+  height: 35px;
+}
+.eventRibbon button:focus-visible {
+  outline-offset: 1px;
+}
+@media (max-width: 700px) {
+  .explorer .eventRibbon button {
+    min-width: 12px;
+    height: 28px;
+  }
+  .exploreBar .tabs {
+    gap: 5px;
+  }
+  .exploreBar > .tabs button {
+    padding: 9px;
+  }
+  .explorer .tokens {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  .controlDeck select {
+    max-width: 47%;
+  }
+  .bench .camtools button {
+    min-height: 36px;
+  }
+  .camtools {
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(.motion) .explorer * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.explorer .eventRibbon .scores {
+  background: #7766a1;
+}
+.explorer .eventRibbon button[aria-pressed="true"] {
+  background: #effffc;
+}
+.paused .planeView,
+.paused .cacheSlices g {
+  animation: none;
+}
+@media (max-width: 650px) {
+  .viewPort {
+    overflow-x: auto;
+  }
+  .viewPort .modelSvg {
+    min-width: 0;
+  }
+  .viewPort .plateLabel text {
+    font-size: 17px;
+  }
+  .viewPort .plateLabel text:last-child {
+    display: none;
+  }
+  .explorer .miniMap button {
+    min-height: 34px;
+  }
+  .explorer .viewHeader {
+    min-height: 40px;
+  }
+}

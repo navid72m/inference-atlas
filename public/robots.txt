@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://navid72m.github.io/inference-atlas/sitemap.xml
