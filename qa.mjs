@@ -53,10 +53,24 @@ for (const engine of [chromium, firefox, webkit]) {
       await page.waitForSelector(".hero");
       await page.evaluate(() => document.fonts.ready);
     }
+    // Pages may redirect to the account domain. Preserve the document for hash navigation.
+    const app = page.url().split("#")[0];
+    console.log(name, "resolved site", app);
+    if (process.env.URL) {
+      await page.goto(base + "learn/1/");
+      await page.waitForSelector(".lessonStage");
+      await page.locator(".demo .tabs button").first().click();
+      await page.locator(".lessonBars").waitFor();
+      await page.reload();
+      await page.waitForSelector('[aria-label="Step 2"][aria-current]');
+      await page.goto(app);
+      await page.waitForSelector(".hero");
+    }
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.locator('header nav a[href="#journey/1"]').click();
     await page.locator(".strip").waitFor();
-    await page.goto(base + "#journey/6");
+    await page.goto(app + "#journey/6");
+    await page.waitForSelector("#stage5 .matrix");
     await page.waitForFunction(
       () =>
         Math.abs(
@@ -88,7 +102,7 @@ for (const engine of [chromium, firefox, webkit]) {
         "engine",
         "glossary",
       ]) {
-        await page.goto(base + "#" + path);
+        await page.goto(app + "#" + path);
         await page.waitForSelector(
           path.startsWith("learn/")
             ? ".lessonStage"
@@ -133,7 +147,7 @@ for (const engine of [chromium, firefox, webkit]) {
         }
       }
     }
-    await page.goto(base + "#home");
+    await page.goto(app + "#home");
     await page.getByRole("button", { name: "Search", exact: true }).click();
     await page.keyboard.press("Escape");
     await page.locator(".rail a").first().click();
@@ -149,7 +163,7 @@ for (const engine of [chromium, firefox, webkit]) {
       .click();
     assert.equal(await page.locator("#stage0 input").inputValue(), "🌊");
     await page.locator('#stage10 [aria-label="Next step"]').click();
-    await page.goto(base + "#home");
+    await page.goto(app + "#home");
     await page.locator(".hero").waitFor();
     if (process.env.URL) {
       await page.emulateMedia({ reducedMotion: "reduce" });
@@ -159,7 +173,7 @@ for (const engine of [chromium, firefox, webkit]) {
       await page.reload();
       await page.waitForSelector(".hero");
     }
-    await page.goto(base + "#lab/0");
+    await page.goto(app + "#lab/0");
     await page.waitForSelector(".modelSvg");
     await page
       .getByRole("button", { name: "Open Block 02", exact: true })
@@ -188,7 +202,7 @@ for (const engine of [chromium, firefox, webkit]) {
       .locator(".inside button")
       .filter({ hasText: "Unified RAM" })
       .waitFor();
-    await page.goto(base + "#home");
+    await page.goto(app + "#home");
     await page.locator(".hero").waitFor();
     const intervals = await page.evaluate(async () => {
       const t = [];
@@ -215,4 +229,4 @@ for (const engine of [chromium, firefox, webkit]) {
   if (errors.length) process.exitCode = 1;
 }
 writeFileSync("browser-results.json", JSON.stringify(report, null, 2));
-console.log(report);
+console.log(JSON.stringify(report, null, 2));
