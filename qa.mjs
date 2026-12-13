@@ -108,7 +108,6 @@ for (const engine of [chromium, firefox, webkit]) {
       await page.locator(".siteHeader .brand").click();
       await page.locator(".hero").waitFor();
     }
-    await page.addScriptTag({ content: axe.source });
     for (const width of [1440, 390, 768, 1024, 1280, 1920]) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 960 });
       for (const path of [
@@ -156,6 +155,8 @@ for (const engine of [chromium, firefox, webkit]) {
           width === 1440 &&
           (!path.startsWith("journey") || path === "journey/1")
         ) {
+          if (!(await page.evaluate(() => typeof window.axe?.run === "function")))
+            await page.addScriptTag({ content: axe.source });
           const violations = await page.evaluate(async () =>
             (await window.axe.run()).violations.map((x) => [
               x.id,

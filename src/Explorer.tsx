@@ -661,7 +661,7 @@ function Execution({ linked }: { linked?: Linked }) {
           <span>IN</span>
           {range(depth + 2).map((j) => (
             <button
-              aria-label={"Select " + scope(j - 1, depth)}
+              aria-label={(j === 0 ? "E · " : j === depth + 1 ? "LM · " : "") + "Select " + scope(j - 1, depth)}
               aria-pressed={layer === j - 1}
               key={j}
               onClick={() => select(nodes.findIndex((n) => n.layer === j - 1))}
