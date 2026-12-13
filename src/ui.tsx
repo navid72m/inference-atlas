@@ -151,7 +151,7 @@ export function Grid({
                 {r.map((x, z) => (
                   <td key={z}>
                     <button
-                      aria-label={`${title} row ${y} column ${z} value ${x}`}
+                      aria-description={`${title} row ${y} column ${z} value ${x}`}
                       style={{
                         background: Number.isFinite(x)
                           ? `rgba(${x < 0 ? "181,144,255" : "64,239,207"},${0.06 + (0.36 * Math.abs(x)) / peak})`

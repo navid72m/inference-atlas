@@ -315,7 +315,7 @@ function Execution({ linked }: { linked?: Linked }) {
             return (
               <button
                 key={i}
-                aria-label={"Position " + i + " ID " + id}
+                aria-description={"Position " + i + " ID " + id}
                 disabled={old}
                 aria-pressed={!old && (step || i === t) ? true : false}
                 onClick={() => {
