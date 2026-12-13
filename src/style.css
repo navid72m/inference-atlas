@@ -1127,3 +1127,48 @@ textarea {
     gap: 4px;
   }
 }
+.actions a:last-child {
+  flex-basis: 100%;
+  justify-content: start;
+  color: var(--mint);
+  font-size: 14px;
+}
+.buildPreview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 30px;
+  margin-bottom: 38px;
+}
+.buildPreview > a {
+  font-size: 20px;
+  letter-spacing: -0.6px;
+}
+.buildPreview label {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.buildPreview div {
+  width: 100%;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.buildPreview div a {
+  font: 13px var(--mono);
+  color: var(--mint);
+  background: #142928;
+  padding: 8px;
+  border-left: 2px solid;
+}
+@media (min-width: 1101px) and (max-width: 1300px) {
+  nav {
+    gap: 14px;
+  }
+  .utilities kbd {
+    display: none;
+  }
+}

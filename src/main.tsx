@@ -1,3 +1,4 @@
+import { lessons, components } from "./course-index";
 import { summaries as info, syncPage } from "./pages";
 import {
   useEffect,
@@ -27,6 +28,7 @@ import "./style.css";
 import { labs, chapters, refs } from "./content";
 import { Mini, Silicon } from "./art";
 import { Sources } from "./ui";
+const Learn = lazy(() => import("./Learn"));
 const Journey = lazy(() => import("./Journey")),
   Lab = lazy(() => import("./Lab")),
   Reading = lazy(() => import("./Reading"));
@@ -67,17 +69,22 @@ function read(key: string) {
 }
 const links = [
   ["Journey", "journey/1"],
+  ["Learn", "learn/1"],
   ["Laboratories", "labs"],
   ["Engine Internals", "engine"],
   ["Case Studies", "cases"],
   ["Glossary", "glossary"],
 ];
 const all = [
-  ...links.slice(1),
+  ...links.slice(2),
+  ...lessons.map(([title], i) => [title, "learn/" + (i + 1)]),
   ...chapters.map((a, i) => [a[0], "journey/" + (i + 1)]),
   ...labs.map((a, i) => [a, "lab/" + i]),
 ];
 function Home() {
+  const [preview, show] = useState(2);
+  const last = Number(read("lesson")),
+    resume = lessons[last - 1] ? last : 1;
   const [offset, slide] = useState(0),
     progress = Math.min(11, Math.max(1, Number(read("progress")) || 1));
   const getSize = () =>
@@ -101,16 +108,19 @@ function Home() {
           </h1>
           <h2>From tokens to silicon.</h2>
           <p>
-            Explore how large language models run on real hardware, one token,
-            tensor, and memory transfer at a time.
+            Learn how a transformer turns words into predictions. No machine
+            learning background required.
           </p>
           <div className="actions">
-            <a className="primary" href={"#journey/" + progress}>
-              {progress > 1 ? "Resume" : "Start"} the journey <ArrowRight />
+            <a className="primary" href={"#learn/" + resume}>
+              {read("lesson") ? "Resume" : "Start"} Learning <ArrowRight />
             </a>
-            <a className="secondary" href="#labs">
+            <a className="secondary" href="#lab/0">
+              Explore the Architecture
+            </a>
+            <a href="#labs">
               <FlaskConical />
-              Explore labs
+              Engineering Laboratories
             </a>
           </div>
         </div>
@@ -119,8 +129,33 @@ function Home() {
         </div>
       </section>
       <section className="collection">
+        <div className="buildPreview">
+          <a href={"#learn/" + resume}>
+            Learn Transformers — From Zero to Understanding ↗
+          </a>
+          <label>
+            Preview your build · {preview} of 12 parts
+            <input
+              aria-label="Preview transformer construction"
+              type="range"
+              min="1"
+              max="12"
+              value={preview}
+              onChange={(e) => show(+e.target.value)}
+            />
+          </label>
+          <div>
+            {components.slice(0, preview).map(([i, title]) => (
+              <a key={i} href={"#learn/" + i}>
+                {title}
+              </a>
+            ))}
+          </div>
+        </div>
         <div className="sectionhead">
-          <h2>Journey of a Token</h2>
+          <h2>
+            <a href={"#journey/" + progress}>Journey of a Token</a> of a Token
+          </h2>
           <span className="mono">11 chapters</span>
           <div className="arrows">
             <button
@@ -293,12 +328,13 @@ function App() {
   const found =
     menu === "Menu"
       ? links
-      : (menu === "Search" ? [links[0], ...all] : all).filter(([a, b]) =>
-          menu === "Saved"
-            ? marks.includes(b)
-            : menu === "Laboratories"
-              ? b.startsWith("lab/")
-              : a.toLowerCase().includes(query.toLowerCase()),
+      : (menu === "Search" ? [...links.slice(0, 2), ...all] : all).filter(
+          ([a, b]) =>
+            menu === "Saved"
+              ? marks.includes(b)
+              : menu === "Laboratories"
+                ? b.startsWith("lab/")
+                : a.toLowerCase().includes(query.toLowerCase()),
         );
   function navLink(name: string, id: string) {
     const active =
@@ -452,7 +488,23 @@ function App() {
       </dialog>
       <Boundary key={page}>
         <Suspense fallback={<main className="page">Loading…</main>}>
-          {page === "journey" && chapters[+n - 1] ? (
+          {page === "learn" && lessons[+n - 1] ? (
+            <Learn
+              key={n}
+              id={+n}
+              marked={marks.includes(hash)}
+              bookmark={() => save(hash)}
+              clearMarks={() => {
+                const m = marks.filter((x) => !x.startsWith("learn/"));
+                write(m);
+                try {
+                  localStorage.setItem("inference-atlas:saved", m.join(","));
+                } catch {
+                  /*optional*/
+                }
+              }}
+            />
+          ) : page === "journey" && chapters[+n - 1] ? (
             <Journey start={+n - 1} mark={marks} save={save} />
           ) : page === "labs" ? (
             <main>

@@ -1,3 +1,4 @@
+import { course } from "./src/lessons.ts";
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { pages, base, metadata } from "./src/pages.ts";
 import { chapters } from "./src/content.ts";
@@ -18,9 +19,14 @@ const links = ids
   .join("");
 for (const id of ids) {
   const { title, description, url } = metadata(id);
-  const child = id.startsWith("journey/")
-    ? chapters[Number(id.split("/")[1]) - 1]
+  const lesson = id.startsWith("learn/")
+    ? course[Number(id.split("/")[1]) - 1]
     : null;
+  const child = lesson
+    ? ["", "", lesson[0], ...lesson[1]]
+    : id.startsWith("journey/")
+      ? chapters[Number(id.split("/")[1]) - 1]
+      : null;
   const social = { title, description, image: base + "social.png", url };
   const tags = Object.entries(social)
     .map(

@@ -72,7 +72,7 @@ for (const engine of [chromium, firefox, webkit]) {
     await page.locator(".strip").waitFor();
     await page.setViewportSize({ width: 390, height: 844 });
     await page.getByRole("button", { name: "Menu", exact: true }).click();
-    assert.equal(await page.locator("dialog[open] .results a").count(), 5);
+    assert.equal(await page.locator("dialog[open] .results a").count(), 6);
     await page.locator('dialog[open] a[href="#labs"]').click();
     await page.locator(".directory").waitFor();
     await page.addScriptTag({ content: axe.source });
@@ -80,6 +80,7 @@ for (const engine of [chromium, firefox, webkit]) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 960 });
       for (const path of [
         "home",
+        ...Array.from({ length: 23 }, (_, i) => "learn/" + (i + 1)),
         "labs",
         ...Array.from({ length: 11 }, (_, i) => "journey/" + (i + 1)),
         ...Array.from({ length: 9 }, (_, i) => "lab/" + i),
@@ -89,15 +90,17 @@ for (const engine of [chromium, firefox, webkit]) {
       ]) {
         await page.goto(base + "#" + path);
         await page.waitForSelector(
-          path.startsWith("journey")
-            ? "#stage" + (Number(path.split("/")[1]) - 1)
-            : path.startsWith("lab/")
-              ? ".page .tabs"
-              : path === "home"
-                ? ".hero"
-                : path === "labs"
-                  ? ".directory"
-                  : ".page h1",
+          path.startsWith("learn/")
+            ? ".lessonStage"
+            : path.startsWith("journey")
+              ? "#stage" + (Number(path.split("/")[1]) - 1)
+              : path.startsWith("lab/")
+                ? ".page .tabs"
+                : path === "home"
+                  ? ".hero"
+                  : path === "labs"
+                    ? ".directory"
+                    : ".page h1",
         );
         await page.waitForTimeout(220);
         const overflow = await page.evaluate(

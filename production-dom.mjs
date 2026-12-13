@@ -65,7 +65,15 @@ await import(
 );
 await new Promise((r) => setTimeout(r, 1300));
 assert.equal(w.location.hash, "#" + route);
-assert.ok(d.querySelector(route === "lab/0" ? ".modelSvg" : "#stage5 .matrix"));
+assert.ok(
+  d.querySelector(
+    route.startsWith("learn/")
+      ? ".assembly"
+      : route === "lab/0"
+        ? ".modelSvg"
+        : "#stage5 .matrix",
+  ),
+);
 console.log(
   route,
   "verified in jsdom, native ESM + shimmed CSS loads",

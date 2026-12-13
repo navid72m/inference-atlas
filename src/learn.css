@@ -1,0 +1,482 @@
+.learn {
+  max-width: 1320px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 4%;
+  padding-bottom: 64px;
+}
+.learn.outlined {
+  grid-template-columns: 255px minmax(0, 1fr);
+}
+.courseTop,
+.lessonTools,
+.lessonControls,
+.learnMap,
+.chips,
+.clue,
+.assembly > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.courseTop {
+  grid-column: 1/-1;
+  padding: 16px 0;
+  margin-bottom: 35px;
+  border-bottom: 1px solid var(--line);
+}
+.courseTop span {
+  margin: auto;
+  font-weight: 550;
+}
+.learn button[aria-pressed="true"],
+.learn strong,
+.learnMap a.built,
+.courseTop button:first-child,
+.extraNote a,
+.learn aside a[aria-current] {
+  color: var(--mint);
+}
+.learn aside {
+  position: sticky;
+  top: calc(var(--header-height) + 15px);
+  align-self: start;
+  max-height: calc(100dvh - var(--header-height) - 35px);
+  overflow: auto;
+  padding-right: 10px;
+  scrollbar-width: thin;
+}
+.learn aside .mono {
+  margin: 20px 0 9px;
+}
+.learn aside div:first-child .mono {
+  margin-top: 0;
+}
+.learn aside a {
+  display: flex;
+  justify-content: start;
+  border-left: 2px solid var(--line);
+  color: #becad2;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 9px 10px;
+}
+.learn aside a:hover,
+.learn aside a[aria-current] {
+  background: #112625;
+  border-color: var(--mint);
+}
+.learn aside span {
+  font: 12px var(--mono);
+  width: 20px;
+  flex: none;
+}
+.learn aside button {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 15px;
+}
+.learn article {
+  margin: auto;
+  width: 100%;
+  max-width: 960px;
+  min-width: 0;
+}
+.learn h1 {
+  font-size: clamp(34px, 3.5vw, 56px);
+  margin: 10px 0;
+}
+.learn h2 {
+  font-size: clamp(23px, 2.1vw, 34px);
+  margin: 16px 0;
+}
+.learn p {
+  margin: 8px 0 20px;
+}
+.learnMap {
+  font: 12px var(--mono);
+  color: var(--muted);
+  margin-bottom: 12px;
+  gap: 5px 10px;
+}
+.learnMap button,
+.lessonControls .primary {
+  margin-left: auto;
+}
+.learnMap a {
+  background: var(--panel);
+  padding: 6px;
+}
+.lessonStage {
+  background: var(--panel);
+  border: 1px solid #2d404b;
+  border-radius: 14px;
+  padding: 16px clamp(14px, 2.2vw, 36px) 6px;
+}
+.lessonStage.immersive {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: auto;
+  padding: 3vh max(5%, calc((100vw - 960px) / 2));
+  border-radius: 0;
+}
+body:has(.immersive) {
+  overflow: hidden;
+}
+.lessonTools {
+  justify-content: space-between;
+  margin: 10px 0;
+}
+.lessonTools .tabs {
+  margin: 0;
+}
+.demo {
+  background:
+    radial-gradient(#25313b 0.7px, transparent 1px) center/17px 17px,
+    #090f15;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: clamp(14px, 2.2vw, 32px);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.demo .tabs,
+.chips {
+  justify-content: center;
+}
+.demo label,
+.demo .matrix,
+.demo .prompt {
+  width: 100%;
+  text-align: left;
+}
+.demo label,
+.demo > svg,
+.lessonBars,
+.assembly {
+  max-width: 540px;
+  margin: 12px auto;
+}
+.demo > svg {
+  width: 100%;
+  max-height: 310px;
+  display: block;
+}
+.demo code,
+.extraNote,
+.projection,
+.chips > div {
+  background: #101e26;
+  color: #d7e4e8;
+  padding: 13px;
+  border-radius: 6px;
+  margin: 9px 0;
+  display: block;
+  font: 14px/1.65 var(--mono);
+}
+.demo code {
+  color: var(--mint);
+}
+.extraNote {
+  font: inherit;
+  line-height: 1.6;
+}
+.sentence {
+  font-size: clamp(23px, 2.6vw, 40px);
+  letter-spacing: -0.04em;
+  margin: 14px 0;
+}
+.sentence em,
+.projection strong,
+.assembly strong {
+  color: var(--amber);
+}
+.lessonBars button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 100px 1fr 62px;
+  text-align: left;
+  font: 14px var(--mono);
+  gap: 8px;
+}
+.lessonBars button span:nth-child(2),
+.magnitude {
+  background: #202d36;
+  border-radius: 2px;
+}
+.lessonBars i,
+.magnitude i {
+  display: block;
+  height: 12px;
+  background: var(--mint);
+  border-radius: 2px;
+}
+.lessonBars button[aria-pressed="true"] i {
+  background: var(--amber);
+}
+.magnitude {
+  margin: 4px 0;
+  background: linear-gradient(90deg, #182530 49.8%, #899aa1 50%, #182530 50.2%);
+}
+.chips > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  border-top: 2px solid var(--mint);
+}
+.chips .oldRow {
+  border-color: var(--violet);
+  color: var(--violet);
+}
+.chips small {
+  margin: 0;
+}
+.clue {
+  justify-content: center;
+}
+.clue svg {
+  width: 20%;
+}
+.operands {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.bypass {
+  border-right: 2px dashed var(--amber);
+  padding: 0 20px;
+  max-width: 420px;
+  margin: auto;
+}
+.assembly > div {
+  background: #12222b;
+  border: 1px solid #344754;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin: 8px auto;
+}
+.assembly a {
+  margin-left: auto;
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.assembly .activePart {
+  border-color: var(--mint);
+}
+.assembly .emptySlot {
+  border-style: dashed;
+  border-color: #557886;
+  background: transparent;
+  justify-content: center;
+}
+.lessonControls {
+  padding: 16px 0 6px;
+}
+.lessonControls .primary {
+  min-height: 42px;
+}
+.lessonControls svg,
+.lessonTools svg,
+.courseTop svg {
+  width: 18px;
+}
+.stepLine {
+  display: flex;
+  gap: 6px;
+}
+.stepLine button {
+  flex: 1;
+  padding: 10px 0;
+}
+.stepLine button:before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: #364852;
+}
+.stepLine .passed:before {
+  background: var(--mint);
+}
+#check {
+  margin: 32px 0;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 105px;
+}
+#check details {
+  margin: 20px 0;
+  color: var(--muted);
+}
+.motion .demo .projection,
+.motion .demo .chips > div,
+.motion .demo code,
+.motion .assembly .activePart,
+.motion .sentence em,
+.motion .learnMap a {
+  animation: revealPart 0.32s ease;
+}
+.motion .demo i {
+  transition:
+    width 0.25s,
+    margin 0.25s;
+}
+@keyframes revealPart {
+  from {
+    transform: translateY(6px);
+    opacity: 0.4;
+  }
+}
+@media (max-width: 960px) {
+  .learn.outlined {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .learn aside {
+    position: static;
+    max-height: 42vh;
+    margin-bottom: 20px;
+  }
+  .courseTop span {
+    display: none;
+  }
+  .courseTop {
+    margin-bottom: 20px;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 700px) {
+  .learn {
+    width: 94%;
+  }
+  .operands {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .lessonControls,
+  .lessonTools,
+  .lessonTools .tabs {
+    gap: 4px;
+  }
+  .lessonTools .tabs button {
+    font-size: 12px;
+    padding: 9px 6px;
+  }
+  .lessonControls .primary {
+    width: 100%;
+  }
+  .lessonBars button {
+    grid-template-columns: 74px 1fr 52px;
+    font-size: 12px;
+  }
+  .demo code,
+  .projection {
+    font-size: 13px;
+  }
+  .demo .modelSvg {
+    min-width: 0;
+  }
+  .learnMap small {
+    order: 3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learn * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.assembly {
+  position: relative;
+  padding: 0 22px;
+}
+.assembly > div:not(.emptySlot) {
+  height: 54px;
+  position: relative;
+}
+.assembly > div:not(.emptySlot):not(:last-child):after {
+  content: "";
+  position: absolute;
+  height: 9px;
+  width: 1px;
+  background: #65978f;
+  bottom: -10px;
+  left: 50%;
+}
+.skipPath {
+  position: absolute;
+  top: 27px;
+  right: 0;
+  width: 22px;
+  height: 186px;
+  border: 2px solid var(--amber);
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+}
+.skipPath:after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  border-right: 7px solid var(--amber);
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+}
+.secondPath {
+  top: 213px;
+  transform: scaleX(-1);
+  left: 0;
+}
+.headChannels {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px auto;
+  flex-wrap: wrap;
+}
+.headChannels button {
+  flex-direction: column;
+  border: 1px solid var(--line);
+  padding: 15px;
+  flex: 1;
+  max-width: 260px;
+}
+.headChannels button[aria-pressed="true"] {
+  border-color: var(--mint);
+}
+.headChannels span {
+  display: flex;
+  width: 100%;
+}
+.headChannels i {
+  height: 12px;
+  background: var(--mint);
+}
+.headChannels i:nth-child(2) {
+  background: var(--violet);
+}
+.headChannels i:nth-child(3) {
+  background: var(--amber);
+}
+.motion .multiplyLine span {
+  display: inline-block;
+  animation: revealPart 0.5s ease;
+}
+.motion .multiplyLine span + span {
+  animation-delay: 0.45s;
+}
+@media (max-width: 700px) {
+  .assembly > div:not(.emptySlot) {
+    font-size: 13px;
+    gap: 4px;
+    padding: 4px 6px;
+  }
+  .assembly a {
+    font-size: 10px;
+  }
+  .assembly strong {
+    font-size: 11px;
+  }
+}

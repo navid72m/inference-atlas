@@ -62,16 +62,17 @@ export const vocab = [
   " cold",
   "!",
 ];
-export function tokenize(text: string) {
+export function tokenize(text: string, dictionary = vocab) {
   const tokens: { id: number; piece: string; bytes: number[] }[] = [];
   for (let i = 0; i < text.length;) {
-    const id = vocab.findIndex((x) => text.startsWith(x, i)),
-      piece = id < 0 ? String.fromCodePoint(text.codePointAt(i)!) : vocab[id],
+    const id = dictionary.findIndex((x) => text.startsWith(x, i)),
+      piece =
+        id < 0 ? String.fromCodePoint(text.codePointAt(i)!) : dictionary[id],
       bytes = [...new TextEncoder().encode(piece)];
     if (id < 0)
       bytes.forEach((b, j) =>
         tokens.push({
-          id: b + vocab.length,
+          id: b + dictionary.length,
           piece: j ? "↳" : piece,
           bytes: [b],
         }),
@@ -189,8 +190,9 @@ export function sample(
   k: number,
   p: number,
   seed: number,
+  head = classifier,
 ) {
-  const logits = classifier.map((r) => dot(r, x)),
+  const logits = head.map((r) => dot(r, x)),
     order = range(logits.length).sort((a, b) => logits[b] - logits[a]);
   const top = order.slice(0, temp ? k : 1),
     probs = softmax(top.map((i) => logits[i] / (temp || 1)));

@@ -14,6 +14,12 @@
 
 [Tablet preview](shots/print-768.png) · [Mobile preview](shots/print-390.png). These static layout studies predate browser verification. The Pages workflow records live screenshots in the live-pages-browser-checks artifact.
 
+## Learn Transformers — From Zero to Understanding
+
+Choose **Start Learning** on the local homepage. Begin by finishing “The cat sat on the ___”, work out how one word can draw on another, then assemble a decoder block from the parts you have tried. All 23 lessons run locally. You can skip exercises, resume your place or leave the course for a laboratory at any time.
+
+[Course and prerequisite map](PHASE-III.md) · [22-second print walkthrough](review/course.mp4) · [Local guided course](http://127.0.0.1:5173/#learn/1)
+
 ## What you can explore
 
 Follow “The sky is” from UTF-8 bytes to a sampled continuation in [Journey of a Token](https://navid72m.github.io/inference-atlas/journey/1/). Inspect a toy decoder without a GPU, then ask how memory and compute change at production dimensions.

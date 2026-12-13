@@ -214,6 +214,90 @@ assert.match(q(".liveTrace .inspector").textContent, /Softmax/);
 await click(q(".closeTrace"));
 
 await go("home");
+await click(q(".actions .primary"));
+await wait(490);
+assert.equal(w.location.hash, "#learn/1");
+const fireLesson = async (label) =>
+  click(q('.learn [aria-label="' + label + '"]'));
+await click(button(".demo", "mat"));
+assert.match(q(".sentence").textContent, /mat/);
+await fireLesson("Bookmark lesson");
+await fireLesson("Full screen");
+assert.ok(q(".immersive"));
+d.body.dispatchEvent(
+  new w.KeyboardEvent("keydown", { bubbles: true, key: "Escape" }),
+);
+await wait();
+assert.ok(!q(".immersive"));
+await fireLesson("Replay");
+await fireLesson("Pause");
+d.body.dispatchEvent(
+  new w.KeyboardEvent("keydown", { bubbles: true, key: "ArrowRight" }),
+);
+await wait();
+assert.ok(q('[aria-label="Step 2"][aria-current]'));
+await click(button(".lessonTools", "Mathematics"));
+await click(q("#check .tabs button:last-child"));
+assert.match(q("#check p").textContent, /Try again/);
+await click(q("#check .tabs button:first-child"));
+assert.match(q("#check p").textContent, /Exactly/);
+await go("learn/2");
+await click(button("#check", "Complete lesson"));
+assert.ok(q('.learnMap a[href="#learn/2"]'));
+await go("home");
+assert.equal(q(".actions .primary").hash, "#learn/2");
+await go("learn/1");
+assert.ok(q('[aria-label="Step 2"][aria-current]'));
+assert.equal(
+  q('[aria-label="Bookmark lesson"]').getAttribute("aria-pressed"),
+  "true",
+);
+assert.ok(q(".extraNote"));
+await click(button(".lessonTools", "Intuition"));
+for (let n = 1; n <= 23; n++) {
+  if (n > 1) await go("learn/" + n);
+  if (n === 17) {
+    await click(button(".choosePart", "Normalize"));
+    assert.match(q(".demo").textContent, /Try again/);
+    for (const name of [
+      "Input",
+      "Normalize",
+      "Self-attention",
+      "Add back",
+      "Normalize",
+      "Feed-forward",
+      "Add back",
+    ])
+      await click(button(".choosePart", name));
+    await click(button(".demo", "Run block"));
+    for (let j = 1; j < 7; j++) await click(button(".demo", "Next operation"));
+    assert.match(q(".demo code").textContent, /Bypass/);
+  } else {
+    const total = d.querySelectorAll(".stepLine button").length;
+    for (let k = 1; k <= total; k++) {
+      await fireLesson("Step " + k);
+      assert.ok(q(".demo")?.textContent.length, errors.join(" "));
+    }
+  }
+  if (n === 10) assert.match(q(".demo").textContent, /softmax/);
+  if (n === 18) assert.ok(q(".modelSvg"));
+  if (n === 22) {
+    await click(button(".demo", "Recompute"));
+    assert.match(q(".demo").textContent, /7 new rows/);
+  }
+  if (n !== 2) await click(button("#check", "Complete lesson"));
+  await scan();
+}
+assert.equal(d.querySelectorAll(".learnMap .built").length, 12);
+await click(button(".learn aside", "Reset learning progress"));
+await click(
+  button(".learn aside", "Erase course progress and lesson bookmarks"),
+);
+await wait(450);
+assert.equal(w.location.hash, "#learn/1");
+assert.equal(d.querySelectorAll(".learnMap .built").length, 0);
+assert.ok(!w.localStorage["inference-atlas:saved"].includes("learn/"));
+await go("home");
 console.log("DOM errors", errors.slice(0, 8));
 assert.equal(errors.length, 0);
 w.close();

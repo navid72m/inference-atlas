@@ -28,6 +28,11 @@ export const pages: Record<string, { title: string; description: string }> = {
       "Look up inference terminology and explore original research, technical documentation and implementation references.",
   },
 };
+import { lessons } from "./course-index.ts";
+lessons.forEach(
+  ([title, description], i) =>
+    (pages["learn/" + (i + 1)] = { title, description }),
+);
 export const summaries = [
   "Follow a token from a decoder block to a single byte.",
   "Budget a working set and replay storage reads.",
