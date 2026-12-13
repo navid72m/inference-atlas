@@ -148,20 +148,20 @@ for (const engine of [chromium, firefox, webkit]) {
       }
     }
     await page.goto(app + "#home");
-    await page.getByRole("button", { name: "Search", exact: true }).click();
+    await page.getByRole("button", { name: "Search ⌘ K", exact: true }).click();
     await page.keyboard.press("Escape");
     await page.locator(".rail a").first().click();
     await page.locator("#stage0").waitFor();
     await page.evaluate(() => document.activeElement.blur());
     await page.keyboard.press("ArrowRight");
     await page.waitForURL("**#journey/2");
-    await page.locator("#stage1 input").fill("The sky is");
+    await page.locator("#stage1 input.prompt").fill("The sky is");
     await page
       .locator("#stage1")
       .getByText("🌊", { exact: true })
       .first()
       .click();
-    assert.equal(await page.locator("#stage0 input").inputValue(), "🌊");
+    assert.equal(await page.locator("#stage0 input.prompt").inputValue(), "🌊");
     await page.locator('#stage10 [aria-label="Next step"]').click();
     await page.goto(app + "#home");
     await page.locator(".hero").waitFor();
@@ -179,7 +179,12 @@ for (const engine of [chromium, firefox, webkit]) {
       .getByRole("button", { name: "Open Block 02", exact: true })
       .click();
     await page.getByRole("button", { name: "Query step 2" }).click();
-    assert.equal(await page.locator(".timelineDesk select").inputValue(), "25");
+    assert.equal(
+      await page
+        .locator('.timelineDesk select[aria-label="Select operation"]')
+        .inputValue(),
+      "25",
+    );
     await page
       .locator(".breadcrumbs")
       .getByText("Tensor", { exact: true })

@@ -320,7 +320,9 @@ export function Quant() {
       </div>
       {v.format >= 3 ? (
         <>
-          <h3>Packed payload · first code in high bits</h3>
+          <h2 className="subheading">
+            Packed payload · first code in high bits
+          </h2>
           <code>{pack?.join(" ")}</code>
           <Grid a={[q.scales, q.zeros]} title="Scale / zero point by block" />
           <p>
@@ -338,7 +340,7 @@ export function Quant() {
         </p>
       )}
       <Packed x={a} q={q} block={block} />
-      <h3>Compare GGUF block storage</h3>
+      <h2 className="subheading">Compare GGUF block storage</h2>
       <p>
         In ggml b5046, Q4_0 packs 32 weights into 16 bytes plus a two-byte scale
         (4.5 bits each). Q8_0 uses 32 + 2 bytes (8.5 bits each). The generic
@@ -684,14 +686,14 @@ export function Performance() {
           )}
           {phases.map((a, i) => (
             <div key={i}>
-              <h3>
+              <h2 className="subheading">
                 {i ? "D · mean decode step" : "P · prefill"} /{" "}
                 {a.time > a.seconds
                   ? "storage"
                   : a.intensity < ridge
                     ? "bandwidth"
                     : "compute"}
-              </h3>
+              </h2>
               <Stats
                 data={{
                   GFLOP: a.ops / 1e9,

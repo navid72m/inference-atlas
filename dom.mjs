@@ -81,7 +81,7 @@ if (process.env.PRINT)
 await scan();
 await click(q('[aria-label="Next chapters"]'));
 assert.equal(q(".rail h3").textContent, "Tokenization");
-await click(q('[aria-label="Search"]'));
+await click(q('[aria-label="Search ⌘ K"]'));
 assert.equal(d.activeElement.type, "search");
 await click(q('[aria-label="Close"]'));
 const header = q("header");

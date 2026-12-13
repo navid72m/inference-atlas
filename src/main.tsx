@@ -192,6 +192,7 @@ function Home() {
   );
 }
 function Directory({ standalone = false }: { standalone?: boolean }) {
+  const Item = standalone ? "h2" : "h3";
   const Heading = standalone ? "h1" : "h2";
   return (
     <section className="directory">
@@ -200,7 +201,7 @@ function Directory({ standalone = false }: { standalone?: boolean }) {
       {labs.map((a, i) => (
         <a key={a} href={"#lab/" + i}>
           <span className="mono">0{i + 1}</span>
-          <h3>{a}</h3>
+          <Item className="subheading">{a}</Item>
           <span>{info[i]}</span>
           <ArrowUpRight />
         </a>
@@ -398,7 +399,11 @@ function App() {
             )}
           </nav>
           <div className="utilities">
-            <button aria-label="Search" onClick={() => open("Search")}>
+            <button
+              aria-label="Search ⌘ K"
+              aria-keyshortcuts="Meta+k Control+k"
+              onClick={() => open("Search")}
+            >
               <Search />
               <kbd>⌘ K</kbd>
             </button>

@@ -502,8 +502,17 @@ export default function Journey({
             <div className="pair">
               {[first, frame].map((f, j) => (
                 <div key={j}>
-                  <h3>{j ? (step ? "Decode" : "Start") : "Prefill"}</h3>
-                  <Grid title="Projection input" a={f.trace[0].n} />
+                  <h2 className="subheading">
+                    {j ? (step ? "Decode" : "Start") : "Prefill"}
+                  </h2>
+                  <Grid
+                    title={
+                      j
+                        ? "Current projection input"
+                        : "Prefill projection input"
+                    }
+                    a={f.trace[0].n}
+                  />
                   <small>
                     {f.trace[0].n.length} new rows · {f.ids.length} cached
                   </small>

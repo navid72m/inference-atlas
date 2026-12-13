@@ -224,7 +224,7 @@ export function Packed({
   const start = (Math.floor((i * n) / 8) * 8) / n;
   return (
     <div className="experimentPad">
-      <h3>Follow one weight</h3>
+      <h2 className="subheading">Follow one weight</h2>
       <Player n={x.length} i={i} set={set} />
       <code>
         W[{Math.floor(i / 8)}, {i % 8}] = {fmt(x[i], 7)} → {fmt(q.values[i], 7)}

@@ -365,7 +365,8 @@ footer,
 h2 {
   font-size: clamp(27px, 2.15vw, 38px);
 }
-h3 {
+h3,
+.subheading {
   font-size: 20px;
   letter-spacing: -0.035em;
 }
@@ -681,7 +682,8 @@ dd {
 .page h2 {
   margin: 34px 0 22px;
 }
-.page h3 {
+.page h3,
+.page h2.subheading {
   margin: 22px 0 12px;
 }
 .page {
@@ -904,7 +906,7 @@ dialog::backdrop {
   .page {
     padding: 30px 0;
   }
-  .directory h3 {
+  .directory .subheading {
     font-size: 17px;
   }
   footer {
